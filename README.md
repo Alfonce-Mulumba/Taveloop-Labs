@@ -8,7 +8,7 @@ A no-build, responsive website prototype for the Taveloop Labs initiative. It in
 - [Development plan and exact page content](docs/DEVELOPMENT_PLAN.md)
 - [Taveloop Labs website mockups in Figma](https://www.figma.com/design/DEsIZI7sIsdCTyFqGz2vvS/Taveloop-Labs-Website-Mockups)
 
-The planned production stack is **TypeScript + Next.js App Router** for the front end, **TypeScript + Node.js + NestJS** for the back end, and **PostgreSQL + Prisma** for request data. The current folder is the runnable static prototype; the production stack is a later migration milestone. The project is published in the public [Alfonce-Mulumba/Taveloop-Labs GitHub repository](https://github.com/Alfonce-Mulumba/Taveloop-Labs).
+The planned production stack is **TypeScript + Next.js App Router** for the front end and a **Python + FastAPI** REST API for the back end, using **PostgreSQL + SQLAlchemy + Alembic** for request data and migrations. FastAPI's OpenAPI schema is the contract between the Python API and TypeScript web app. The current folder is the runnable static prototype; this production stack is a later migration milestone. The project is published in the public [Alfonce-Mulumba/Taveloop-Labs GitHub repository](https://github.com/Alfonce-Mulumba/Taveloop-Labs).
 
 ## Run locally
 
@@ -38,5 +38,5 @@ You can also open `index.html` directly in a browser. A local server is recommen
 - Government assistance is guidance only. Applicants retain control of official accounts, payments, and submissions. Taveloop Labs cannot guarantee an approval. Its service fee is separate from official charges.
 - Reconciliation is outside this MVP.
 
-See [`PRD.md`](PRD.md) for the product requirements and [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md) for the exact page content, selected stack, API outline, and delivery milestones.
+See [`PRD.md`](PRD.md) for the full product requirements and [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md) for the requirements baseline, exact page content, selected stack, API outline, and delivery milestones.
 
