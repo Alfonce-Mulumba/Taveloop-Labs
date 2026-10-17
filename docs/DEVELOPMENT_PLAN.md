@@ -258,7 +258,7 @@ Use server-side schemas and reject unexpected fields. The request model should s
 
 1. **Confirm the brief:** approve service list, jurisdiction, application-guidance boundaries, contact identity, and response expectations.
 2. **Approve content and mockups:** review page copy, desktop/mobile Figma frames, tokens, and accessibility notes.
-3. **Repository foundation:** private GitHub repository, `main` protection, feature branches, issue templates, CI for type/lint/build, secrets policy, and contribution/run guide.
+3. **Repository foundation:** the public [Alfonce-Mulumba/Taveloop-Labs repository](https://github.com/Alfonce-Mulumba/Taveloop-Labs) now contains the local MVP and planning documents. Before production development, configure branch protection, feature branches, issue templates, CI for type/lint/build, secrets policy, and contribution/run guidance.
 4. **Front-end build:** scaffold Next.js app; migrate prototype into reusable page components; implement public routes, responsive layout, metadata, and accessible navigation/forms.
 5. **API and data:** scaffold NestJS; configure PostgreSQL/Prisma migrations; add public request validation, lifecycle, audit history, and staff authorization.
 6. **Admin workflow:** build authenticated inbox/detail pages, assignment, status transitions, notes, and audit display.
@@ -282,7 +282,7 @@ Use server-side schemas and reject unexpected fields. The request model should s
 2. Confirm operating jurisdiction and allowed government application categories.
 3. Provide verified business identity, email/phone, service area, and response-time promise.
 4. Approve the proposed TypeScript/Next.js/NestJS/PostgreSQL stack.
-5. The planned GitHub destination is `Alfonce-Mulumba/taveloop-labs`, private by default, with no collaborators added. Confirm any visibility or collaborator change before the first push.
+5. The GitHub repository is public, as requested. Decide later whether the production source should stay public and set collaborator access if additional maintainers join.
 6. Supply approved logo assets/tagline and any real founder/team details.
 7. Approve production privacy, retention, terms, notification, hosting, and data-region choices.
 
