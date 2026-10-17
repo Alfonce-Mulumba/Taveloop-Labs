@@ -1,6 +1,6 @@
 # Taveloop Labs — Development Plan
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Date:** 17 October 2026  
 **Purpose:** Build plan, page-by-page content specification, and implementation stack for the Taveloop Labs website.
 
@@ -21,16 +21,91 @@ Government application guidance must always stay within these boundaries:
 
 The reconciliation product remains out of the MVP and out of public navigation.
 
-## 2. Recommended technology
+The product requirements are captured in this implementation plan as well as in the companion [PRD](../PRD.md). This plan is intended to stand on its own for implementation: it includes personas, scope, functional and nonfunctional requirements, form fields, user journeys, request statuses, admin operations, privacy/security, analytics, and acceptance criteria. Its exact page copy and technical delivery details follow below.
+
+### Requirements baseline
+
+**Product outcome:** A prospective client can understand the studio's service offer, choose a relevant next step, submit a safe enquiry, and receive an honest confirmation. A coordinator can review and triage the request. The local prototype demonstrates this flow only; production use requires a server-backed request store and authenticated staff tools.
+
+**Personas**
+
+| Persona | Need | Product response |
+|---|---|---|
+| Small business owner | Credible web presence or a focused tool, without technical jargon | Explain service fit and scope in plain language; make an enquiry easy |
+| Operations lead | Reduce repetitive work while keeping suitable human review | Describe automation discovery and responsible controls |
+| Individual seeking application guidance | Understand an official process without losing privacy or control | Explain safe guidance boundaries, separate fees, and applicant-led submission |
+| Taveloop Labs coordinator | Review, clarify, quote, and track enquiries | Provide a local demonstration desk now and a secure authenticated workflow in production |
+
+**MVP scope:** Responsive public pages, four service lines, FAQ and process content, safe request intake, local confirmation/reference, local request desk, status changes, private notes, and local JSON export. The request desk and all submissions in the current prototype are browser-local demonstrations and are not real client operations.
+
+**Out of scope:** Reconciliation/bookkeeping or financial-data workflows; payments; file or identity-document uploads; government portal sign-in; submitting an application for a client; client/staff accounts in the prototype; production hosting or notifications; third-party tracking; unsupported testimonials, guarantees, or government affiliation.
+
+**Functional requirements**
+
+| ID | Requirement |
+|---|---|
+| FR-01 | Show the studio purpose, services, process, FAQs, privacy/safe-sharing information, and a clear request action. |
+| FR-02 | Each service call to action selects the matching service in the request form. |
+| FR-03 | Navigation works with keyboard and touch; mobile menu state is announced accessibly. |
+| FR-04 | Avoid unverified results, fabricated testimonials, government affiliation, and outcome guarantees. |
+| FR-05 | Clearly label the local prototype and explain local-only storage before submission and in confirmation. |
+| FR-06 | Validate required request fields and provide understandable field-level errors. |
+| FR-07 | Require name, email, service, summary, and safety/privacy acknowledgements; phone and location remain optional. |
+| FR-08 | Show a high-level process-type field only for government guidance and warn against entering sensitive details. |
+| FR-09 | Provide no attachment or upload field. |
+| FR-10 | In the prototype, create a reference and `New` record in browser storage; do not imply it reached the studio. In production, confirm only after server persistence succeeds. |
+| FR-11 | Separate the Taveloop service fee from official charges and direct users to the authority's official channel for current charges. |
+| FR-12 | State that the relevant authority decides the outcome; no approval or processing-time promises. |
+| FR-13 | List local prototype requests newest first with reference, date, service, contact, and status. |
+| FR-14 | Filter request records by status. |
+| FR-15 | Support the lifecycle defined in section 5; production must enforce permitted transitions. |
+| FR-16 | Allow clearly labeled internal notes that are never presented as client messages. |
+| FR-17 | Allow JSON export for local prototype review only. |
+| FR-18 | Label the desk as local and unauthenticated; production admin routes require staff authentication, authorization, and audit history. |
+
+**Form fields and limits**
+
+| Field | Requirement |
+|---|---|
+| Full name | Required; text, 2–100 characters |
+| Email | Required; valid email, maximum 254 characters |
+| Phone | Optional; text, maximum 40 characters |
+| Service | Required; one of the four approved catalogue choices |
+| Application/process type | Conditional on government guidance; optional high-level text, maximum 100 characters |
+| Location/time zone | Optional; text, maximum 100 characters |
+| Summary | Required plain text, 20–1,200 characters; warn users not to include sensitive details |
+| Safe-sharing acknowledgement | Required checkbox confirming credentials, OTPs, identity numbers, and sensitive documents will not be submitted |
+| Privacy acknowledgement | Required checkbox describing the local prototype behavior; production wording must match reviewed policy |
+
+Never request or store passwords, PINs, one-time or recovery codes, government account access, identity numbers, payment-card data, or uploaded files. Reject unexpected fields in the production API.
+
+**User journeys:** (1) A visitor chooses a service, submits a concise safe enquiry, sees a local reference, and a coordinator triages it. (2) A government-guidance visitor reads the boundaries, submits only high-level context, retains control of the official account and submission, and sees the no-guarantee/fee distinction again. (3) A coordinator reviews the local list, filters it, updates a status, adds an internal note, or exports demonstration data.
+
+**Nonfunctional and operational requirements**
+
+| ID | Requirement |
+|---|---|
+| NFR-01 | Responsive from 320 CSS pixels with no horizontal page scrolling. |
+| NFR-02 | Semantic structure, labeled controls, keyboard access, visible focus, sufficient contrast, announced status updates, and reduced-motion support. |
+| NFR-03 | The local prototype requires no third-party framework, font, tracker, or remote media to run. |
+| NFR-04 | Collect the minimum necessary data; transmit no request data or analytics from the prototype. |
+| NFR-05 | Render user input as text; expose local-storage limits; keep secrets and credentials out of source code. |
+| NFR-06 | Support current evergreen desktop and mobile browsers with JavaScript enabled. |
+| NFR-07 | Keep the prototype's HTML, CSS, and JavaScript separated and provide local run instructions. |
+| NFR-08 | Invalid or unavailable local-storage data must not prevent public pages from rendering. |
+
+Production additionally requires HTTPS, server-side validation, rate limits and bot controls, secure staff sessions with MFA and role checks, CSRF protection where applicable, audit logs, encrypted backups, data-retention/deletion procedures, incident handling, verified notifications, and reviewed jurisdiction-specific privacy and terms. Begin with no third-party analytics; any future aggregate measurement must exclude all personal details and request content.
+
+## 2. Selected technology
 
 | Layer | Choice | Why it fits |
 |---|---|---|
 | Front end | **TypeScript + Next.js (React, App Router)** | Server-rendered public pages, strong SEO defaults, accessible reusable components, and a clear path from the current static prototype to page routes |
 | Styling | **CSS Modules + CSS custom properties** | Keeps the current custom visual style and design tokens, without adding a component framework that could constrain the brand |
-| Back end | **TypeScript + Node.js + NestJS REST API** | Modular request, staff-auth, and notification services; shared language with the front end; built-in validation and dependency-injection patterns |
-| Database | **PostgreSQL + Prisma ORM** | Relational request lifecycle, audit history, and staff ownership with schema migrations and typed access |
-| Shared types | TypeScript contracts with Zod validation | Reuse request schemas across browser and API while validating again on the server |
-| Repository | pnpm workspace monorepo | Keeps web, API, shared UI, and shared validation types in one coordinated project |
+| Back end | **Python + FastAPI REST API** | A Python API for public intake and staff operations, with typed request models, server validation, and an OpenAPI contract |
+| Database | **PostgreSQL + SQLAlchemy ORM + Alembic migrations** | Relational request lifecycle, audit history, and staff ownership with Python-native persistence and schema migration tools |
+| API contract | FastAPI OpenAPI schema with TypeScript API client/types for the web app | Defines the boundary between the TypeScript frontend and Python backend; Pydantic validates incoming data on the server |
+| Repository | Polyglot monorepo | Keeps the Next.js app and Python API together while managing JavaScript and Python dependencies in their respective apps |
 
 ### Target repository layout
 
@@ -38,18 +113,20 @@ The reconciliation product remains out of the MVP and out of public navigation.
 taveloop-labs/
 ├── apps/
 │   ├── web/                 # Next.js + TypeScript public website and admin UI
-│   └── api/                 # NestJS + TypeScript REST API
+│   └── api/                 # Python + FastAPI REST API
+│       ├── app/              # API routes, schemas, services, and persistence
+│       ├── alembic/          # PostgreSQL schema migrations
+│       └── pyproject.toml    # Python dependencies and tooling
 ├── packages/
 │   ├── ui/                  # Shared site components and design tokens
-│   └── contracts/           # Shared Zod request/response schemas
-├── prisma/                  # PostgreSQL schema and migrations
+│   └── api-client/          # TypeScript client/types generated from the OpenAPI contract
 ├── docs/                    # PRD, development plan, privacy and operating notes
 ├── prototype/               # Current no-build local prototype, until migration is complete
 ├── .github/workflows/       # Build, lint, and deployment workflows
 └── README.md
 ```
 
-The repository starts with the current runnable prototype and planning documents. The migration to `apps/web` and `apps/api` is a planned milestone, not a claim that a production backend already exists.
+The repository starts with the current runnable prototype and planning documents. The migration to `apps/web` and `apps/api` is a planned milestone, not a claim that a production backend already exists. Pydantic validates API requests, and the FastAPI OpenAPI schema supplies the TypeScript client and types used by the web app.
 
 ## 3. Exact sitemap
 
@@ -260,7 +337,7 @@ Use server-side schemas and reject unexpected fields. The request model should s
 2. **Approve content and mockups:** review page copy, desktop/mobile Figma frames, tokens, and accessibility notes.
 3. **Repository foundation:** the public [Alfonce-Mulumba/Taveloop-Labs repository](https://github.com/Alfonce-Mulumba/Taveloop-Labs) now contains the local MVP and planning documents. Before production development, configure branch protection, feature branches, issue templates, CI for type/lint/build, secrets policy, and contribution/run guidance.
 4. **Front-end build:** scaffold Next.js app; migrate prototype into reusable page components; implement public routes, responsive layout, metadata, and accessible navigation/forms.
-5. **API and data:** scaffold NestJS; configure PostgreSQL/Prisma migrations; add public request validation, lifecycle, audit history, and staff authorization.
+5. **API and data:** scaffold FastAPI in Python; define Pydantic request/response schemas and the OpenAPI contract; configure PostgreSQL with SQLAlchemy and Alembic; add public request validation, lifecycle, audit history, and staff authorization.
 6. **Admin workflow:** build authenticated inbox/detail pages, assignment, status transitions, notes, and audit display.
 7. **Production readiness:** complete security/privacy/legal review, configure verified contact notifications, backups, monitoring, and retention jobs.
 8. **Release:** stage content and deployment, conduct manual accessibility and cross-device walkthrough, then publish only after the production release gates pass.
@@ -281,7 +358,7 @@ Use server-side schemas and reject unexpected fields. The request model should s
 1. Confirm or revise the four service lines against the original blueprint.
 2. Confirm operating jurisdiction and allowed government application categories.
 3. Provide verified business identity, email/phone, service area, and response-time promise.
-4. Approve the proposed TypeScript/Next.js/NestJS/PostgreSQL stack.
+4. Confirm API client generation, staff identity/MFA approach, and the hosting/data region that fit the selected Next.js + FastAPI + PostgreSQL stack.
 5. The GitHub repository is public, as requested. Decide later whether the production source should stay public and set collaborator access if additional maintainers join.
 6. Supply approved logo assets/tagline and any real founder/team details.
 7. Approve production privacy, retention, terms, notification, hosting, and data-region choices.
@@ -300,6 +377,8 @@ The Figma deliverable is a focused website component family and responsive page 
 
 Figma file: [Taveloop Labs — Website Mockups](https://www.figma.com/design/DEsIZI7sIsdCTyFqGz2vvS/Taveloop-Labs-Website-Mockups). The `Website Screens` page contains the five responsive screen frames; the `Taveloop Core UI` board contains palette swatches and reusable components.
 
+**Design status:** The user is currently revising the UI. Treat the existing Figma frames and prototype styling as a provisional visual baseline until the updated designs are shared; the functional and compliance requirements in this plan remain active unless those are explicitly revised.
+
 ### Acceptance checks
 
 - Text, buttons, inputs, cards, page sections, and layout groups remain editable Figma layers.
@@ -315,6 +394,7 @@ The new Figma file was empty. The existing website has no Figma Code Connect fil
 ## 12. Technology references
 
 - Next.js App Router uses file-system routes and supports layouts, pages, server components, and TypeScript: [Next.js App Router documentation](https://nextjs.org/docs/app), [Layouts and Pages](https://nextjs.org/docs/app/getting-started/layouts-and-pages).
-- NestJS is a Node.js framework written in TypeScript and documents REST application patterns: [NestJS First Steps](https://docs.nestjs.com/first-steps).
-- Prisma ORM documents its PostgreSQL connector and schema configuration: [Prisma PostgreSQL connector](https://docs.prisma.io/docs/orm/v6/overview/databases/postgresql).
+- FastAPI provides request handlers, Pydantic-backed validation, and an OpenAPI schema: [FastAPI first steps](https://fastapi.tiangolo.com/tutorial/first-steps/), [FastAPI types and validation](https://fastapi.tiangolo.com/python-types/).
+- SQLAlchemy provides Python ORM and SQL toolkit features for persistence: [SQLAlchemy ORM](https://docs.sqlalchemy.org/en/20/orm/).
+- Alembic provides database schema migrations for SQLAlchemy: [Alembic documentation](https://alembic.sqlalchemy.org/en/latest/).
 
