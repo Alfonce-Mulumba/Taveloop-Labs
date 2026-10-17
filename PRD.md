@@ -51,7 +51,7 @@ Help a prospective client understand whether Taveloop Labs can help, what the ne
 
 - The brand name is **Taveloop Labs**.
 - The prior assistant blueprint is referenced in the source conversation but its body was not available in the retrieved history. This PRD therefore makes the four-offer MVP explicit for review: websites, custom business tools, workflow automation, and government application guidance.
-- The service area, official contact details, business address, final legal entity, and production technology are not confirmed. The prototype does not invent them.
+- The service area, official contact details, business address, and final legal entity are not confirmed. The prototype does not invent them. The selected production application stack is TypeScript + Next.js for the web front end and Python + FastAPI for the API, with PostgreSQL + SQLAlchemy + Alembic for persistence and migrations. Hosting, email/CRM, data region, and deployment details remain open.
 - MVP requests are demonstration data stored in the visitor's own browser only. Production intake requires a backend and a published retention policy.
 - The site does not accept payments, files, or application credentials.
 - The reconciliation product is excluded from the MVP and its roadmap commitments.
@@ -307,7 +307,7 @@ Subject to privacy review, measure only aggregate funnel events: service-card se
 | M2 — Local experience | Implement responsive public website, service catalogue, FAQs, and request flow |
 | M3 — Request-desk prototype | Add local status lifecycle, notes, filtering, and export |
 | M4 — Review | Walk through mobile, keyboard, service selection, government safety copy, and local-only data behavior |
-| M5 — Production planning | Confirm contact, service area, business/legal identity, privacy terms, hosting, backend, notifications, and security controls |
+| M5 — Production planning | Confirm contact, service area, business/legal identity, privacy terms, hosting, notifications, and security controls; record the selected Python/FastAPI API stack in the implementation architecture |
 
 ## 19. Risks and mitigations
 
@@ -331,7 +331,7 @@ Subject to privacy review, measure only aggregate funnel events: service-card se
 4. What are the business's legal name, contact email/phone, service area, and preferred response hours?
 5. What response-time expectation can be stated truthfully?
 6. Should the website use a brand story/tagline, and are there approved logo assets or colors?
-7. Which production backend, hosting, email/CRM, and authenticated admin approach should follow the local prototype?
+7. Which hosting/deployment provider, email/CRM, data region, and authenticated admin operating details should be used with the selected Python/FastAPI backend?
 8. What privacy contact, retention period, terms, and jurisdiction-specific policy review are required before collecting live requests?
 9. What service pricing/quotation format should be published, if any? (This PRD intentionally does not focus on budget.)
 10. Which accessibility review level and browser support policy should production release target?
