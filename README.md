@@ -8,7 +8,7 @@ A no-build, responsive website prototype for the Taveloop Labs initiative. It in
 - [Development plan and exact page content](docs/DEVELOPMENT_PLAN.md)
 - [Taveloop Labs website mockups in Figma](https://www.figma.com/design/DEsIZI7sIsdCTyFqGz2vvS/Taveloop-Labs-Website-Mockups)
 
-The planned production stack is **TypeScript + Next.js App Router** for the front end, **TypeScript + Node.js + NestJS** for the back end, and **PostgreSQL + Prisma** for request data. The current folder is the runnable static prototype; the production stack is a later migration milestone. The planned GitHub destination is `Alfonce-Mulumba/taveloop-labs` (private); repository creation is pending GitHub browser sign-in.
+The planned production stack is **TypeScript + Next.js App Router** for the front end, **TypeScript + Node.js + NestJS** for the back end, and **PostgreSQL + Prisma** for request data. The current folder is the runnable static prototype; the production stack is a later migration milestone. The project is published in the public [Alfonce-Mulumba/Taveloop-Labs GitHub repository](https://github.com/Alfonce-Mulumba/Taveloop-Labs).
 
 ## Run locally
 
