@@ -10,6 +10,10 @@ A no-build, responsive website prototype for the Taveloop Labs initiative. It in
 
 The planned production stack is **TypeScript + Next.js App Router** for the front end and a **Python + FastAPI** REST API for the back end, using **PostgreSQL + SQLAlchemy + Alembic** for request data and migrations. FastAPI's OpenAPI schema is the contract between the Python API and TypeScript web app. The current folder is the runnable static prototype; this production stack is a later migration milestone. The project is published in the public [Alfonce-Mulumba/Taveloop-Labs GitHub repository](https://github.com/Alfonce-Mulumba/Taveloop-Labs).
 
+## Current direction (dev branch)
+
+Taveloop Labs is being repositioned as an online cyber in Nairobi: CVs and cover letters, typing, posters and logos, and government application guidance (the applicant submits). The UI is blue with light, dark and system themes. `PRD.md` and `docs/DEVELOPMENT_PLAN.md` still describe the earlier studio offers and design, and need updating.
+
 ## Run locally
 
 From this folder, start a small local web server in PowerShell:
